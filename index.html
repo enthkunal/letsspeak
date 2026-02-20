@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letsspeak</title>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --card: #f3f3f3;
+}
+
+.dark {
+  --bg: #121212;
+  --text: #ffffff;
+  --card: #1e1e1e;
+}
+
+header {
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.card {
+  background: var(--card);
+  margin: 15px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.button {
+  display: block;
+  text-align: center;
+  padding: 20px;
+  margin: 20px;
+  background: #4CAF50;
+  color: white;
+  border-radius: 50px;
+  font-size: 18px;
+}
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  background: var(--card);
+}
+
+.nav div {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+}
+
+.toggle {
+  margin: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>Letsspeak</header>
+
+<div class="card">
+English Level: Intermediate
+</div>
+
+<div class="button" onclick="practice()">
+🎤 Start Speaking
+</div>
+
+<div class="card">
+Progress: <span id="progress">0</span> sessions
+</div>
+
+<button class="toggle" onclick="toggleTheme()">Toggle Dark Mode</button>
+
+<div class="nav">
+<div>Home</div>
+<div>Practice</div>
+<div>Progress</div>
+<div>Settings</div>
+</div>
+
+<script>
+
+let count = localStorage.getItem("practiceCount") || 0;
+document.getElementById("progress").innerText = count;
+
+function practice() {
+  count++;
+  localStorage.setItem("practiceCount", count);
+  document.getElementById("progress").innerText = count;
+  alert("Practice session completed!");
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
